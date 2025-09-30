@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Article preview component</title>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/favicon-32x32.png"
+    />
+    <link
+      href="https://fonts.googleapis.com/css?family=Manrope:500,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <article class="card">
+        <div class="card__image">
+          <img src="assets/drawers.jpg" alt="Green drawers with decor" />
+        </div>
+        <div class="card__content">
+          <h1 class="card__title">
+            Shift the overall look and feel by adding these wonderful touches to
+            furniture in your home
+          </h1>
+          <p class="card__text">
+            Ever been in a room and felt like something was missing? Perhaps it
+            felt slightly bare and uninviting. I've got some simple tips to help
+            you make any room feel complete.
+          </p>
+          <footer class="card__footer">
+            <div class="card__author">
+              <img
+                src="assets/avatar-michelle.jpg"
+                alt="Michelle Appleton"
+                class="card__avatar"
+              />
+              <div>
+                <span class="card__name">Michelle Appleton</span>
+                <span class="card__date">28 Jun 2020</span>
+              </div>
+            </div>
+            <div class="card__share">
+              <button
+                class="share-btn"
+                aria-label="Share article"
+                aria-expanded="false"
+                aria-controls="share-menu"
+                tabindex="0"
+              >
+                <svg
+                  width="15"
+                  height="13"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M15 6.5L8.5 0v4.5C3.5 4.5 0 6.5 0 13c1.5-2.5 4.5-4 8.5-4V13L15 6.5z"
+                    fill="#6E8098"
+                  />
+                </svg>
+              </button>
+              <nav
+                id="share-menu"
+                class="share-menu"
+                aria-label="Share on social media"
+                hidden
+              >
+                <span class="share-menu__label">Share</span>
+                <a
+                  href="#"
+                  class="share-menu__icon"
+                  aria-label="Share on Facebook"
+                  tabindex="0"
+                >
+                  <img
+                    src="assets/icon-facebook.svg"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                </a>
+                <a
+                  href="#"
+                  class="share-menu__icon"
+                  aria-label="Share on Twitter"
+                  tabindex="0"
+                >
+                  <img
+                    src="assets/icon-twitter.svg"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                </a>
+                <a
+                  href="#"
+                  class="share-menu__icon"
+                  aria-label="Share on Pinterest"
+                  tabindex="0"
+                >
+                  <img
+                    src="assets/icon-pinterest.svg"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                </a>
+              </nav>
+            </div>
+          </footer>
+        </div>
+      </article>
+    </main>
+    <script>
+      // Accessibility: Toggle share menu
+      const shareBtn = document.querySelector(".share-btn");
+      const shareMenu = document.getElementById("share-menu");
+      shareBtn.addEventListener("click", () => {
+        const expanded = shareBtn.getAttribute("aria-expanded") === "true";
+        shareBtn.setAttribute("aria-expanded", String(!expanded));
+        shareMenu.hidden = expanded;
+        if (!expanded) shareMenu.querySelector("a").focus();
+      });
+      shareBtn.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          shareBtn.click();
+        }
+      });
+    </script>
+  </body>
+</html>
